@@ -41,7 +41,7 @@
   <div class="breadcrumb-bar">
     <div class="container">
       <!-- Switch href below to https://annguyenle.github.io/ once Layer 1 personal profile is published -->
-      <span><a href="https://github.com/AnNguyenLe">&larr; Ân, Lê Thiên Nguyễn</a> / Computer Vision &amp; Perceptive AI</span>
+      <span class="breadcrumb-trail"><a class="crumb-link" href="https://github.com/AnNguyenLe">&larr; Ân, Lê Thiên Nguyễn</a> <span class="crumb-sep" aria-hidden="true">/</span> <span>Computer Vision &amp; Perceptive AI</span></span>
       <span class="breadcrumb-right">
         <select id="theme-select" class="theme-select" aria-label="Seasonal theme">
           <option value="auto">Auto (❄️ Winter)</option>
@@ -437,12 +437,12 @@
           <div class="card-head">
             <div>
               <span class="card-code">GROUP PROJECT &bull; G1–G6 &bull; 30%</span>
-              <h3>Real-Time CNN (Convolutional Neural Network) vs. Vision-Transformer Object Detection under Adverse Weather and Low-Light Conditions for Autonomous Driving</h3>
+              <h3><a class="card-title-link" href="https://annguyenle.github.io/cv-adverse-weather-detection/">Real-Time CNN (Convolutional Neural Network) vs. Vision-Transformer Object Detection under Adverse Weather and Low-Light Conditions for Autonomous Driving &rarr;</a></h3>
             </div>
             <span class="badge badge-active">G1 Active &bull; Due 24 Dec 2026</span>
           </div>
           <ol class="ms-stepper" aria-label="Group milestones">
-            <li class="ms-step active"><span class="ms-code">G1</span><span class="ms-name">Proposal</span><span class="ms-date">24 Dec</span></li>
+            <li class="ms-step active"><a class="ms-step-link" href="https://annguyenle.github.io/cv-adverse-weather-detection/"><span class="ms-code">G1 &rarr;</span><span class="ms-name">Proposal</span><span class="ms-date">24 Dec</span></a></li>
             <li class="ms-step"><span class="ms-code">G2</span><span class="ms-name">Lit. review</span><span class="ms-date">14 Jan</span></li>
             <li class="ms-step"><span class="ms-code">G3</span><span class="ms-name">Design</span><span class="ms-date">21 Jan</span></li>
             <li class="ms-step"><span class="ms-code">G4</span><span class="ms-name">Prelim. results</span><span class="ms-date">17 Feb</span></li>
@@ -457,7 +457,7 @@
           </dl>
         </div>
         <div class="action-bar">
-          <a class="action-link primary-link" href="https://annguyenle.github.io/cv-adverse-weather-detection/" title="Live G1 proposal (24 Dec)">Results</a>
+          <a class="action-link primary-link" href="https://annguyenle.github.io/cv-adverse-weather-detection/" title="Open Group Project G1 Proposal &amp; living Results page">Open Project (Results) &rarr;</a>
           <a class="action-link ready-link" href="https://github.com/AnNguyenLe/cv-adverse-weather-detection" title="Shared team GitHub repository">Code</a>
           <a class="action-link pending" href="https://annguyenle.github.io/cv-adverse-weather-detection/report/group_report.pdf" title="Summary PDF report — due G5">PDF report</a>
           <a class="action-link pending" href="#schedule" title="~10-min YouTube — due G5">Video</a>
@@ -481,7 +481,7 @@
             <tr><th>Date (23:59 VN)</th><th>Code</th><th>Milestone / Assignment</th><th>Weight</th><th>Status</th></tr>
           </thead>
           <tbody>
-            <tr data-deadline-code="G1" data-track="group"><td>24 Dec 2026</td><td><strong>G1</strong><span class="track-tag track-group">Group</span></td><td>Group and research proposal</td><td>Part of 30%</td><td><span class="badge badge-active">Active</span></td></tr>
+            <tr data-deadline-code="G1" data-track="group"><td>24 Dec 2026</td><td><strong>G1</strong><span class="track-tag track-group">Group</span></td><td><a href="https://annguyenle.github.io/cv-adverse-weather-detection/">Group and research proposal</a></td><td>Part of 30%</td><td><span class="badge badge-active">Active</span></td></tr>
             <tr data-deadline-code="I1" data-track="indiv"><td>7 Jan 2027</td><td><strong>I1</strong><span class="track-tag track-indiv">Indiv</span></td><td>Image classification</td><td>4%</td><td><span class="badge badge-upcoming">Upcoming</span></td></tr>
             <tr data-deadline-code="G2" data-track="group"><td>14 Jan 2027</td><td><strong>G2</strong><span class="track-tag track-group">Group</span></td><td>Literature review &amp; SOTA (State-of-the-Art) analysis (8–12 papers)</td><td>Part of 30%</td><td><span class="badge badge-upcoming">Upcoming</span></td></tr>
             <tr data-deadline-code="G3" data-track="group"><td>21 Jan 2027</td><td><strong>G3</strong><span class="track-tag track-group">Group</span></td><td>Research questions &amp; experimental design</td><td>Part of 30%</td><td><span class="badge badge-upcoming">Upcoming</span></td></tr>
@@ -581,8 +581,11 @@
 
         card.classList.add(lv.cls);
         pill.textContent = lv.pill;
+        var isLocal = window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+        var GRP_PROD = 'https://annguyenle.github.io/cv-adverse-weather-detection/';
+        var GRP_LOCAL = 'http://127.0.0.1:8002/';
         link.textContent = item.code + ' — ' + item.title;
-        link.setAttribute('href', item.href);
+        link.setAttribute('href', (isLocal && item.href.indexOf(GRP_PROD) === 0) ? item.href.replace(GRP_PROD, GRP_LOCAL) : item.href);
         cd.textContent = formatCountdown(msLeft);
         due.textContent = 'Due ' + item.label;
 
@@ -781,6 +784,15 @@
           });
         });
       });
+
+      // Localhost preview helper: route Group Project links to local server :8002
+      if (window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost') {
+        var GRP_PROD_INIT = 'https://annguyenle.github.io/cv-adverse-weather-detection/';
+        var GRP_LOCAL_INIT = 'http://127.0.0.1:8002/';
+        Array.prototype.slice.call(document.querySelectorAll('a[href^="' + GRP_PROD_INIT + '"]')).forEach(function (a) {
+          a.setAttribute('href', a.getAttribute('href').replace(GRP_PROD_INIT, GRP_LOCAL_INIT));
+        });
+      }
     })();
   </script>
 </body>
